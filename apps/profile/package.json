@@ -1,0 +1,21 @@
+{
+  "name": "personal-homepage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A zero-dependency personal homepage with light/dark themes and unit tests.",
+  "scripts": {
+    "dev": "node scripts/serve.js",
+    "test": "node --test",
+    "test:watch": "node --test --watch"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "personal-homepage",
+    "portfolio",
+    "zero-dependencies",
+    "vanilla-js"
+  ]
+}

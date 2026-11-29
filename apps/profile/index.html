@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>林澈 · 全栈工程师</title>
+    <meta
+      name="description"
+      content="林澈的个人主页：全栈工程师，专注 Web 体验与工程效率。看看我做过的事，或者聊聊你的想法。"
+    />
+    <meta name="author" content="林澈" />
+    <meta name="theme-color" content="#f6f6f8" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="林澈 · 全栈工程师" />
+    <meta
+      property="og:description"
+      content="把复杂的想法，做成简单好用的产品。个人主页、项目与联系方式。"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%235b5bd6'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='ui-monospace,monospace' font-size='24' font-weight='700' fill='white' text-anchor='middle'%3ELC%3C/text%3E%3C/svg%3E"
+    />
+
+    <!-- Resolve the theme before the first paint to avoid a flash. -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('personal-homepage-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = stored === 'dark' || (stored !== 'light' && prefersDark) ? 'dark' : 'light';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.content = theme === 'dark' ? '#08090d' : '#f6f6f8';
+        } catch (error) {
+          /* CSS `light-dark()` still follows the OS preference. */
+        }
+      })();
+    </script>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="林澈 · 回到顶部">
+          <span class="brand-mark" aria-hidden="true">LC</span>
+          <span class="brand-name">林澈</span>
+        </a>
+
+        <nav class="site-nav" id="site-nav" aria-label="主导航" data-open="false">
+          <a href="#about">关于</a>
+          <a href="#skills">技能</a>
+          <a href="#projects">项目</a>
+          <a href="#contact">联系</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            class="icon-button theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="切换到深色主题"
+            aria-pressed="false"
+            title="切换主题"
+          >
+            <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" />
+            </svg>
+            <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+            </svg>
+          </button>
+
+          <button
+            class="icon-button nav-toggle"
+            id="nav-toggle"
+            type="button"
+            aria-label="打开导航菜单"
+            aria-expanded="false"
+            aria-controls="site-nav"
+          >
+            <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="status-dot" aria-hidden="true"></span>
+              开放远程合作 · 杭州
+            </p>
+            <h1 id="hero-title">
+              <span class="hero-hello">你好，我是</span>
+              <span class="gradient-text">林澈</span>
+            </h1>
+            <p class="hero-role">
+              全栈工程师
+              <span class="sep" aria-hidden="true">/</span>
+              关注 Web 体验与工程效率
+            </p>
+            <p class="hero-lead">
+              把复杂的想法，做成简单好用的产品。5 年 Web 开发经验，喜欢在设计与代码之间搭桥。
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#projects">
+                查看项目
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M4 12h16M14 6l6 6-6 6" />
+                </svg>
+              </a>
+              <a class="btn btn-ghost" href="#contact">
+                联系我
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="hero-meta">
+              <span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                杭州 · 中国
+              </span>
+              <a href="mailto:hello@linche.dev">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                  <path d="m3.8 6.8 7.3 5.2a1.5 1.5 0 0 0 1.8 0l7.3-5.2" />
+                </svg>
+                hello@linche.dev
+              </a>
+              <span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <rect x="3" y="7" width="18" height="13" rx="2.5" />
+                  <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12.5h18" />
+                </svg>
+                开放远程合作
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <span class="hero-glow"></span>
+            <div class="code-card">
+              <div class="code-bar">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="file">profile.js</span>
+              </div>
+              <pre class="code-body"><code><span class="tok-com">// 保持好奇，持续交付</span>
+<span class="tok-key">const</span> <span class="tok-var">me</span> = {
+  <span class="tok-prop">name</span>: <span class="tok-str">'林澈'</span>,
+  <span class="tok-prop">role</span>: <span class="tok-str">'全栈工程师'</span>,
+  <span class="tok-prop">base</span>: <span class="tok-str">'杭州'</span>,
+  <span class="tok-prop">focus</span>: [<span class="tok-str">'Web'</span>, <span class="tok-str">'AI'</span>, <span class="tok-str">'DX'</span>],
+  <span class="tok-prop">available</span>: <span class="tok-num">true</span>,
+};</code></pre>
+            </div>
+            <div class="chip chip-a">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" />
+              </svg>
+              性能优化
+            </div>
+            <div class="chip chip-b">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+                <path d="m3 13 9 5 9-5" />
+                <path d="m3 17 9 5 9-5" />
+              </svg>
+              设计系统
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-scroll" aria-hidden="true">SCROLL</div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="section-eyebrow">01 — About</p>
+            <h2 id="about-title">关于我</h2>
+            <p>写代码，也写文档；做产品，也做工具。</p>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-copy" data-reveal>
+              <p>
+                我是林澈，一名常驻杭州的全栈工程师。过去 5 年，我参与过从 0 到 1 的产品，也维护过日活百万的系统；写代码之外，我喜欢琢磨设计细节和团队协作方式。
+              </p>
+              <p>
+                我相信好的产品应该<strong>简单、快速、可维护</strong>。所以我会花时间在命名、边界和自动化上——把复杂度留在代码里，把轻松留给用户。
+              </p>
+              <p>工作之外，我维护几个开源小工具，偶尔写博客，也会带着相机去城市里散步。</p>
+              <div class="stats" id="stats"></div>
+            </div>
+
+            <aside class="about-card" data-reveal aria-label="个人概况">
+              <h3>快速了解</h3>
+              <ul class="fact-list" id="facts"></ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="skills" aria-labelledby="skills-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="section-eyebrow">02 — Skills</p>
+            <h2 id="skills-title">技能</h2>
+            <p>技术只是手段，解决问题才是目的。以下是我最常使用的技术栈。</p>
+          </div>
+
+          <div class="skills-grid" id="skill-groups"></div>
+          <noscript>
+            <p class="noscript">启用 JavaScript 后可以查看技能详情。</p>
+          </noscript>
+        </div>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="section-eyebrow">03 — Projects</p>
+            <h2 id="projects-title">项目</h2>
+            <p>从数据产品到开发者工具，我喜欢把想法做成可以真实使用的产品。</p>
+          </div>
+
+          <div class="projects-grid" id="projects-grid"></div>
+          <noscript>
+            <p class="noscript">启用 JavaScript 后可以查看项目卡片。</p>
+          </noscript>
+        </div>
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <div class="container">
+          <div class="contact-card" data-reveal>
+            <p class="section-eyebrow">04 — Contact</p>
+            <h2 id="contact-title">有想法？聊聊。</h2>
+            <p class="contact-lead">
+              无论是产品合作、技术交流，还是只想打个招呼，都欢迎给我发邮件。我通常会在 1–2 天内回复。
+            </p>
+
+            <div class="contact-actions">
+              <a class="btn btn-primary" id="contact-email" href="mailto:hello@linche.dev">
+                hello@linche.dev
+              </a>
+              <button class="btn btn-ghost" id="copy-email" type="button" data-copy="hello@linche.dev">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <rect x="9" y="9" width="11" height="11" rx="2" />
+                  <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+                </svg>
+                <span data-copy-label>复制邮箱</span>
+              </button>
+            </div>
+
+            <div class="socials" id="socials"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="year">2026</span> 林澈 · 用 HTML / CSS / JavaScript 手写</p>
+        <p class="footer-note">零依赖 · 无追踪</p>
+        <a class="footer-top" href="#top">
+          回到顶部
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M12 20V4M6 10l6-6 6 6" />
+          </svg>
+        </a>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

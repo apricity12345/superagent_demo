@@ -75,3 +75,10 @@ tests/e2e/            Playwright 端到端测试
 ![编辑事项](docs/screenshots/edit-dialog.png)
 
 ![移动端](docs/screenshots/today-mobile.png)
+
+## 仓库结构
+
+本仓库包含两个独立项目：
+
+- **待办与日程**（根目录）：`index.html`、`src/`、`tests/`，运行 `npm start` 或 `npm test`。
+- **个人主页 / 作品集**（`apps/profile/`）：零依赖静态站，运行方式见 [apps/profile/README.md](apps/profile/README.md)。

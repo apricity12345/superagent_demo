@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f6f4ef" />
+    <meta
+      name="description"
+      content="个人待办与日程网页版：记下待办、安排今天、在月历中规划后续。数据保存在当前浏览器。"
+    />
+    <title>待办与日程</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+          </span>
+          <div class="brand-text">
+            <h1>待办与日程</h1>
+            <p id="header-date" class="header-date"></p>
+          </div>
+        </div>
+        <nav class="tabs" aria-label="主导航">
+          <a href="#today" data-nav="today">今天</a>
+          <a href="#all" data-nav="all">全部</a>
+          <a href="#calendar" data-nav="calendar">月历</a>
+          <a href="#completed" data-nav="completed">已完成</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="app-main" tabindex="-1">
+      <div id="view-root" class="view-root"></div>
+    </main>
+
+    <footer class="app-footer">
+      <p>事项仅保存在当前浏览器中；清除站点数据会移除全部已保存事项。</p>
+    </footer>
+
+    <p id="app-status" class="sr-only" role="status" aria-live="polite"></p>
+
+    <dialog id="task-dialog" class="dialog" aria-labelledby="task-dialog-title">
+      <form id="task-form" class="task-form" novalidate>
+        <div class="dialog-head">
+          <h2 id="task-dialog-title">新增事项</h2>
+          <button type="button" class="icon-btn" data-close-dialog aria-label="关闭">×</button>
+        </div>
+
+        <div id="form-error" class="form-error" role="alert" hidden></div>
+
+        <div class="form-body">
+          <div class="field">
+            <label for="task-title">标题 <span class="required-mark" aria-hidden="true">*</span></label>
+            <input
+              id="task-title"
+              name="title"
+              type="text"
+              maxlength="200"
+              autocomplete="off"
+              aria-describedby="title-error"
+            />
+            <p id="title-error" class="field-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="task-notes">备注</label>
+            <textarea id="task-notes" name="notes" rows="3" maxlength="2000" placeholder="补充说明（选填）"></textarea>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="task-date">日期</label>
+              <div class="date-control">
+                <input id="task-date" name="date" type="date" />
+                <button type="button" id="clear-date" class="text-btn">清除日期</button>
+              </div>
+              <p class="field-hint">只填日期时视为全天事项。</p>
+            </div>
+            <div class="field">
+              <label for="task-category">分类</label>
+              <input
+                id="task-category"
+                name="category"
+                type="text"
+                maxlength="20"
+                autocomplete="off"
+                list="category-options"
+                placeholder="例如：工作、生活"
+              />
+              <datalist id="category-options"></datalist>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="task-start">开始时间</label>
+              <input id="task-start" name="startTime" type="time" />
+            </div>
+            <div class="field">
+              <label for="task-end">结束时间</label>
+              <input id="task-end" name="endTime" type="time" />
+            </div>
+          </div>
+          <p id="end-error" class="field-error" hidden></p>
+
+          <fieldset class="field priority-field">
+            <legend>优先级</legend>
+            <div class="segmented">
+              <label><input type="radio" name="priority" value="none" checked /><span>无</span></label>
+              <label><input type="radio" name="priority" value="high" /><span>高</span></label>
+              <label><input type="radio" name="priority" value="medium" /><span>中</span></label>
+              <label><input type="radio" name="priority" value="low" /><span>低</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="task-repeat">重复</label>
+              <select id="task-repeat" name="repeat">
+                <option value="none">不重复</option>
+                <option value="daily">每天</option>
+                <option value="weekly">每周</option>
+                <option value="monthly">每月</option>
+              </select>
+              <p id="repeat-hint" class="field-hint">需先选择日期。</p>
+              <p id="repeat-error" class="field-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="task-reminder">网页内提醒</label>
+              <select id="task-reminder" name="reminder">
+                <option value="none">关闭</option>
+                <option value="at">开始时</option>
+                <option value="10m">提前 10 分钟</option>
+                <option value="1h">提前 1 小时</option>
+              </select>
+              <p id="reminder-hint" class="field-hint">需先填写开始时间。</p>
+              <p id="reminder-error" class="field-error" hidden></p>
+            </div>
+          </div>
+
+          <fieldset id="scope-field" class="field scope-field" hidden>
+            <legend>修改范围</legend>
+            <div class="segmented">
+              <label><input type="radio" name="scope" value="single" checked /><span>仅本次</span></label>
+              <label><input type="radio" name="scope" value="future" /><span>本次及以后</span></label>
+            </div>
+            <p class="field-hint">选择「本次及以后」会更新后续重复安排，已有完成记录保留。</p>
+          </fieldset>
+        </div>
+
+        <div class="dialog-actions">
+          <button type="button" id="delete-task" class="btn danger ghost-danger" hidden>删除</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn ghost" data-close-dialog>取消</button>
+          <button type="submit" class="btn primary">保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="confirm-dialog" class="dialog dialog-small" aria-labelledby="confirm-title">
+      <div class="dialog-head">
+        <h2 id="confirm-title">删除事项</h2>
+        <button type="button" class="icon-btn" data-close-confirm aria-label="关闭">×</button>
+      </div>
+      <p id="confirm-text" class="confirm-text"></p>
+      <fieldset id="confirm-scope" class="field scope-field" hidden>
+        <legend>删除范围</legend>
+        <div class="segmented">
+          <label><input type="radio" name="delete-scope" value="single" checked /><span>仅本次</span></label>
+          <label><input type="radio" name="delete-scope" value="future" /><span>本次及以后</span></label>
+        </div>
+        <p class="field-hint">之前的事项和完成记录会保留。</p>
+      </fieldset>
+      <p id="confirm-error" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" data-close-confirm>取消</button>
+        <button type="button" id="confirm-delete" class="btn danger">删除</button>
+      </div>
+    </dialog>
+
+    <dialog id="detail-dialog" class="dialog dialog-small" aria-labelledby="detail-title">
+      <div class="dialog-head">
+        <h2 id="detail-title">事项详情</h2>
+        <button type="button" class="icon-btn" data-close-detail aria-label="关闭">×</button>
+      </div>
+      <div id="detail-body" class="detail-body"></div>
+      <p id="detail-error" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" id="detail-delete" class="btn danger ghost-danger">删除</button>
+        <span class="spacer"></span>
+        <button type="button" id="detail-restore" class="btn primary">恢复为待办</button>
+      </div>
+    </dialog>
+
+    <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

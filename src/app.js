@@ -946,7 +946,7 @@ root.addEventListener("click", (event) => {
   if (!actionEl) return;
   const action = actionEl.dataset.action;
 
-  if (action === "add") {
+  if (action === "add-disabled") {
     openCreate(actionEl.dataset.date || null);
   } else if (action === "open") {
     const row = actionEl.closest("[data-id]");

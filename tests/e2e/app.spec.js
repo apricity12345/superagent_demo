@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 async function addTask(page, fields) {
-  await page.getByRole("button", { name: /新增事项/ }).first().click();
+  await page.getByRole("button", { name: /新建事项/ }).first().click();
   const dialog = page.locator("#task-dialog");
   await expect(dialog).toBeVisible();
   await dialog.locator("#task-title").fill(fields.title);
@@ -58,6 +58,17 @@ async function gotoMonth(page, year, monthIndex) {
   ).toBeVisible();
 }
 
+test("top add button keeps the new copy and opens the create form", async ({
+  page,
+}) => {
+  await page.goto("/#today");
+  const button = page.locator('.view-head [data-action="add"]');
+  await expect(button).toHaveText("＋ 新建事项");
+  await expect(button).toHaveAccessibleName("新建事项");
+  await button.click();
+  await expect(page.locator("#task-dialog")).toBeVisible();
+});
+
 test("quick capture in All persists and blank titles are rejected", async ({
   page,
 }) => {
@@ -75,7 +86,7 @@ test("quick capture in All persists and blank titles are rejected", async ({
     page.locator(".task-title", { hasText: "买牛奶" }),
   ).toBeVisible();
 
-  await page.getByRole("button", { name: /新增事项/ }).first().click();
+  await page.getByRole("button", { name: /新建事项/ }).first().click();
   const dialog = page.locator("#task-dialog");
   await expect(dialog.locator("#scope-field")).toBeHidden();
   await expect(dialog.locator("#delete-task")).toBeHidden();
@@ -103,7 +114,7 @@ test("calendar add fills the date, and rescheduling moves the item to today", as
   await page.locator(`.cal-cell[data-date="${tomorrow}"]`).click();
   await page
     .locator(".day-panel")
-    .getByRole("button", { name: /新增事项/ })
+    .getByRole("button", { name: /新建事项/ })
     .click();
   const dialog = page.locator("#task-dialog");
   await expect(dialog.locator("#task-date")).toHaveValue(tomorrow);
@@ -273,7 +284,7 @@ test("invalid time ranges show a field error and keep the form open", async ({
 }) => {
   await page.goto("/#all");
   const today = await dateKey(0)(page);
-  await page.getByRole("button", { name: /新增事项/ }).first().click();
+  await page.getByRole("button", { name: /新建事项/ }).first().click();
   const dialog = page.locator("#task-dialog");
   await dialog.locator("#task-title").fill("时间错误");
   await dialog.locator("#task-date").fill(today);
@@ -327,7 +338,7 @@ test("a failed browser save keeps the input and can be retried", async ({
     };
   });
 
-  await page.getByRole("button", { name: /新增事项/ }).first().click();
+  await page.getByRole("button", { name: /新建事项/ }).first().click();
   const dialog = page.locator("#task-dialog");
   await dialog.locator("#task-title").fill("失败也要保留");
   await dialog.getByRole("button", { name: "保存" }).click();
@@ -383,7 +394,7 @@ test("mobile layout fits the viewport", async ({ page }) => {
   );
   expect(overflow).toBeLessThanOrEqual(0);
 
-  await page.getByRole("button", { name: /新增事项/ }).first().click();
+  await page.getByRole("button", { name: /新建事项/ }).first().click();
   const dialog = page.locator("#task-dialog");
   await expect(dialog).toBeVisible();
   const box = await dialog.boundingBox();

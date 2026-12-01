@@ -68,6 +68,8 @@ const PRIORITY_LABELS = {
   low: "低",
 };
 
+const ADD_BUTTON_LABEL = "新建事项";
+
 const VIEWS = new Set(["today", "all", "calendar", "completed"]);
 const today = todayKey(new Date());
 
@@ -224,13 +226,13 @@ function taskSection(title, tasks, options = {}) {
     </section>`;
 }
 
-function emptyState({ title, text, action = "add", addDate = "", addLabel = "新增事项" }) {
+function emptyState({ title, text, action = "add", addDate = "", addLabel = ADD_BUTTON_LABEL }) {
   const actionHtml =
     action === "clear"
       ? '<button type="button" class="btn ghost" data-action="clear-filters">清除筛选</button>'
       : action === "none"
         ? ""
-        : `<button type="button" class="btn primary" data-action="add" data-date="${esc(addDate)}">＋ ${esc(addLabel)}</button>`;
+        : `<button type="button" class="btn primary" data-action="add" data-date="${esc(addDate)}"><span aria-hidden="true">＋</span> ${esc(addLabel)}</button>`;
   return `
     <div class="empty-state">
       <span class="empty-mark" aria-hidden="true">✦</span>
@@ -265,7 +267,7 @@ function renderToday() {
             : "今天还没有安排"
         }</p>
       </div>
-      <button type="button" class="btn primary" data-action="add" data-date="${dayKey}">＋ 新增事项</button>
+      <button type="button" class="btn primary" data-action="add" data-date="${dayKey}"><span aria-hidden="true">＋</span> ${ADD_BUTTON_LABEL}</button>
     </div>
     ${overdue.length ? taskSection("逾期", overdue, { overdue: true, showDate: true }) : ""}
     ${todayTasks.length ? taskSection("今天", todayTasks) : ""}
@@ -347,7 +349,7 @@ function renderAll() {
         <h2>全部事项</h2>
         <p class="muted">查看所有未完成事项，包含尚未排期的记录。</p>
       </div>
-      <button type="button" class="btn primary" data-action="add" data-date="">＋ 新增事项</button>
+      <button type="button" class="btn primary" data-action="add" data-date=""><span aria-hidden="true">＋</span> ${ADD_BUTTON_LABEL}</button>
     </div>
     <div class="toolbar">
       <div class="search-field">
@@ -425,7 +427,6 @@ function renderAllResults() {
       listEl.innerHTML = emptyState({
         title: "还没有事项",
         text: "先记下一件要做的事，日期和备注可以之后再补。",
-        addLabel: "新增事项",
       });
     } else {
       listEl.innerHTML = emptyState({
@@ -564,7 +565,7 @@ function renderCalendar() {
           <h3 id="day-panel-title">${esc(selectedLabel)}</h3>
           <p class="muted">${selectedTasks.length ? `${selectedTasks.length} 个事项` : "没有安排"}</p>
         </div>
-        <button type="button" class="btn primary" data-action="add" data-date="${ui.selectedDate}">＋ 新增事项</button>
+        <button type="button" class="btn primary" data-action="add" data-date="${ui.selectedDate}"><span aria-hidden="true">＋</span> ${ADD_BUTTON_LABEL}</button>
       </div>
       ${
         selectedTasks.length
@@ -946,7 +947,7 @@ root.addEventListener("click", (event) => {
   if (!actionEl) return;
   const action = actionEl.dataset.action;
 
-  if (action === "add-disabled") {
+  if (action === "add") {
     openCreate(actionEl.dataset.date || null);
   } else if (action === "open") {
     const row = actionEl.closest("[data-id]");
